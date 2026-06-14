@@ -1,0 +1,58 @@
+# Environment variables (Security: Never upload secrets!)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+*.env.*
+*/.env
+*/.env.*
+*/.env.local
+
+# Allow committing template environment variable files
+!*.env.example
+!**/*.env.example
+
+
+# Node.js dependencies (Too heavy, let npm install handle it)
+node_modules/
+*/node_modules/
+
+# Python compiled files (AI Service cache)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.venv/
+
+# Frontend build output
+dist/
+build/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE and Editor configurations
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Logs and Debug files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python test and cache files
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
