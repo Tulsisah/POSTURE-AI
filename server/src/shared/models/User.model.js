@@ -32,13 +32,12 @@ const userSchema = new mongoose.Schema(
 );
 
 // Mongoose Pre-save Hook: Password ko DB mein save hone se pehle hash (encrypt) karna
-userSchema.pre("save", async function (next) {
+userSchema.pre("save", async function () {
   // Agar password modify nahi hua hai, toh aage badho
-  if (!this.isModified("password")) return next();
+  if (!this.isModified("password")) return;
 
   const salt = await bcrypt.genSalt(10);
   this.password = await bcrypt.hash(this.password, salt);
-  next();
 });
 
 // Instance Method: Login ke time entered password ko hashed password se compare karna

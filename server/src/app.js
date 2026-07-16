@@ -19,6 +19,7 @@ validateEnv();
 connectDB();
 
 const app = express();
+app.set("trust proxy", 1); // Trust first proxy (Render load balancer) to ensure rate limiter tracks actual client IP
 app.use(helmet());
 
 // 3. Global Middlewares
